@@ -93,21 +93,27 @@ nav.menu a.link:hover { color: var(--tinta); background: rgba(31, 35, 40, .05); 
   line-height: 1.04; letter-spacing: -.035em; font-weight: 800;
   margin: 0 0 22px; max-width: 16ch;
 }
-.portada h1 em { font-style: normal; color: var(--gris); }
+/* Resaltado amarillo como en la primera versión de la página. */
+.portada h1 em { font-style: normal; box-shadow: inset 0 -0.28em 0 var(--amarillo); }
 .portada .bajada { font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--gris); max-width: 50ch; margin: 0 0 34px; }
 .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 
-/* Entrada: una sola vez al cargar. */
+/* Animación del logo: dev/SET | Dividimos el trabajo...
+   Se ve siempre al cargar (también con "reducir movimiento" de Windows)
+   y se repite al pasar el mouse o tocar el logo (ver el script al final de index.html). */
+.firma { cursor: pointer; }
+.firma.juega #menor  { animation: desde-izq .7s var(--curva) .05s both; }
+.firma.juega #dev    { animation: desde-izq .8s var(--curva) .15s both; }
+.firma.juega #SET    { animation: desde-der .8s var(--curva) .15s both; }
+.firma.juega #mayor  { animation: desde-der .7s var(--curva) .05s both; }
+.firma.juega #barra  { transform-box: fill-box; transform-origin: 50% 100%; animation: barra .75s cubic-bezier(.34, 1.56, .64, 1) .7s both; }
+.firma.juega .separador { animation: crece .5s var(--curva) 1.25s both; }
+.firma.juega .eslogan span { animation: entra-texto .6s var(--curva) both; }
+.firma.juega .eslogan span:nth-child(1) { animation-delay: 1.45s; }
+.firma.juega .eslogan span:nth-child(2) { animation-delay: 1.6s; }
+
+/* El resto de la portada entra una sola vez, solo si la persona no pidió menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
-  .anim #menor  { animation: desde-izq .7s var(--curva) .05s both; }
-  .anim #dev    { animation: desde-izq .8s var(--curva) .15s both; }
-  .anim #SET    { animation: desde-der .8s var(--curva) .15s both; }
-  .anim #mayor  { animation: desde-der .7s var(--curva) .05s both; }
-  .anim #barra  { transform-box: fill-box; transform-origin: 50% 100%; animation: barra .75s cubic-bezier(.34, 1.56, .64, 1) .7s both; }
-  .anim .separador { animation: crece .5s var(--curva) 1.25s both; }
-  .anim .eslogan span { animation: entra-texto .6s var(--curva) both; }
-  .anim .eslogan span:nth-child(1) { animation-delay: 1.45s; }
-  .anim .eslogan span:nth-child(2) { animation-delay: 1.6s; }
   .anim .entra { animation: sube .7s var(--curva) both; }
   .anim .entra-1 { animation-delay: 1.75s; }
   .anim .entra-2 { animation-delay: 1.85s; }
@@ -264,7 +270,7 @@ footer .pie-links a:hover { text-decoration: underline; }
   .firma { flex-direction: column; align-items: flex-start; gap: 14px; }
   .firma svg { width: min(300px, 82vw); }
   .separador { width: 48px; height: 3px; transform-origin: left; }
-  .anim .separador { animation-name: crece-x; }
+  .firma.juega .separador { animation-name: crece-x; }
   .acciones .boton { width: 100%; }
   .portada { padding-top: 32px; }
   .celular { width: 270px; }

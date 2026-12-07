@@ -16,9 +16,6 @@
   <!-- Si Meta te pide verificar el dominio con una etiqueta <meta name="facebook-domain-verification" ...>, pegala acá. -->
 </head>
 <body class="anim">
-  <!--
-    REDES: el link de Facebook es una búsqueda; reemplazalo por el de la página (facebook.com/...).
-  -->
   <a class="salto" href="#contenido">Saltar al contenido</a>
 
   <header class="encabezado">
@@ -39,7 +36,7 @@
   <main id="contenido">
     <section class="portada" id="inicio">
       <div class="contenedor">
-        <div class="firma">
+        <div class="firma juega">
           <svg viewBox="146 146 1160 200" role="img" aria-label="dev/SET">
         <g id="logo" transform="translate(129.91 317.58)">
           <path id="menor" fill="#5B6270" d="M20.087890625 -57.255859375 116.23046875 -4.619140625V-20.517578125L38.564453125 -61.982421875V-63.056640625L116.23046875 -104.521484375V-120.52734375L20.087890625 -67.998046875Z"/>
@@ -180,7 +177,7 @@
           <div class="canales">
             <a class="canal principal" href="https://wa.me/5493813029597?text=Hola%20dev%2FSET%2C%20quiero%20consultar%20por%20un%20sistema%20para%20mi%20negocio." target="_blank" rel="noopener"><i class="ico ico-wa" aria-hidden="true"></i><span><b>WhatsApp</b><small>La forma más rápida</small></span><i class="ico ico-flecha" aria-hidden="true"></i></a>
             <a class="canal" href="https://www.instagram.com/somosdevset/" target="_blank" rel="noopener"><i class="ico ico-ig" aria-hidden="true"></i><span><b>Instagram</b><small>@somosdevset</small></span><i class="ico ico-flecha" aria-hidden="true"></i></a>
-            <a class="canal" href="https://www.facebook.com/search/top?q=Dev%20Set" target="_blank" rel="noopener"><i class="ico ico-fb" aria-hidden="true"></i><span><b>Facebook</b><small>dev/SET</small></span><i class="ico ico-flecha" aria-hidden="true"></i></a>
+            <a class="canal" href="https://www.facebook.com/profile.php?id=61596858637391" target="_blank" rel="noopener"><i class="ico ico-fb" aria-hidden="true"></i><span><b>Facebook</b><small>dev/SET</small></span><i class="ico ico-flecha" aria-hidden="true"></i></a>
             <a class="canal" href="mailto:contacto@devset.com.ar"><i class="ico ico-mail" aria-hidden="true"></i><span><b>Mail</b><small>contacto@devset.com.ar</small></span><i class="ico ico-flecha" aria-hidden="true"></i></a>
           </div>
         </div>
@@ -198,7 +195,7 @@
         <div class="redes">
           <a href="https://wa.me/5493813029597?text=Hola%20dev%2FSET%2C%20quiero%20consultar%20por%20un%20sistema%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="WhatsApp"><i class="ico ico-wa"></i></a>
           <a href="https://www.instagram.com/somosdevset/" target="_blank" rel="noopener" aria-label="Instagram"><i class="ico ico-ig"></i></a>
-          <a href="https://www.facebook.com/search/top?q=Dev%20Set" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-fb"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=61596858637391" target="_blank" rel="noopener" aria-label="Facebook"><i class="ico ico-fb"></i></a>
         </div>
       </div>
     </div>
@@ -208,6 +205,22 @@
     // Línea debajo del encabezado solo cuando la página bajó un poco.
     const encabezado = document.querySelector('.encabezado');
     addEventListener('scroll', () => encabezado.classList.toggle('con-borde', scrollY > 8), { passive: true });
+
+    // El logo de la portada repite su animación al pasar el mouse o tocarlo
+    // (espera a que termine la anterior, que dura unos 2,2 segundos).
+    const firma = document.querySelector('.firma');
+    let ocupada = true;
+    setTimeout(() => (ocupada = false), 2300);
+    function repetir() {
+      if (ocupada) return;
+      ocupada = true;
+      firma.classList.remove('juega');
+      void firma.offsetWidth; // fuerza al navegador a reiniciar la animación
+      firma.classList.add('juega');
+      setTimeout(() => (ocupada = false), 2300);
+    }
+    firma.addEventListener('mouseenter', repetir);
+    firma.addEventListener('click', repetir);
   </script>
 </body>
 </html>

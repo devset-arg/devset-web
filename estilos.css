@@ -53,7 +53,6 @@ a { color: inherit; }
 .encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
 .marca { flex: none; }
-.marca img { width: auto; height: 30px; }
 @media (max-width: 760px) and (min-width: 641px) { nav.menu a.link { padding: 10px 8px; } }
 .marca span b { font-weight: 800; }
 nav.menu { display: flex; align-items: center; gap: 6px; }
@@ -84,11 +83,12 @@ nav.menu a.link:hover { color: var(--tinta); background: rgba(31, 35, 40, .05); 
   display: flex; align-items: center;
   padding: 48px 0 72px;
 }
-.firma { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); margin-bottom: clamp(40px, 7vh, 72px); }
-.firma svg { width: clamp(240px, 40vw, 470px); height: auto; overflow: visible; }
-.separador { width: 3px; height: clamp(56px, 8vw, 92px); background: var(--amarillo); border-radius: 2px; transform-origin: top; }
-.eslogan { margin: 0; font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1.45; color: var(--tinta); font-weight: 500; }
-.eslogan span { display: block; }
+/* Logo animado del encabezado: dev/SET | Dividimos el trabajo, multiplicamos resultados. */
+.firma { gap: 14px; font-weight: 500; }
+.firma svg { height: 32px; width: auto; overflow: visible; display: block; }
+.separador { width: 2px; height: 34px; background: var(--amarillo); border-radius: 2px; transform-origin: top; }
+.eslogan { font-size: .8rem; line-height: 1.3; color: var(--tinta); letter-spacing: 0; }
+.eslogan span { display: block; white-space: nowrap; }
 
 .portada h1 {
   font-size: clamp(2.3rem, 5.2vw, 4.2rem);
@@ -117,9 +117,9 @@ nav.menu a.link:hover { color: var(--tinta); background: rgba(31, 35, 40, .05); 
 /* El resto de la portada entra una sola vez, solo si la persona no pidió menos movimiento. */
 @media (prefers-reduced-motion: no-preference) {
   .anim .entra { animation: sube .7s var(--curva) both; }
-  .anim .entra-1 { animation-delay: 1.75s; }
-  .anim .entra-2 { animation-delay: 1.85s; }
-  .anim .entra-3 { animation-delay: 1.95s; }
+  .anim .entra-1 { animation-delay: .2s; }
+  .anim .entra-2 { animation-delay: .3s; }
+  .anim .entra-3 { animation-delay: .4s; }
 }
 @keyframes desde-izq { from { opacity: 0; transform: translateX(-40px); } }
 @keyframes desde-der { from { opacity: 0; transform: translateX(40px); } }
@@ -259,6 +259,8 @@ footer .pie-links a:hover { text-decoration: underline; }
 .texto-legal p, .texto-legal li { color: #3a3f48; }
 
 /* ---------- Tablet y celular ---------- */
+/* Sin lugar para el eslogan al lado del menú: queda solo el logo (con la barra animada). */
+@media (max-width: 960px) { .firma .separador, .firma .eslogan { display: none; } }
 @media (max-width: 900px) {
   .grilla { grid-template-columns: 1fr; }
   .proyecto, .contacto { grid-template-columns: 1fr; }
@@ -269,10 +271,7 @@ footer .pie-links a:hover { text-decoration: underline; }
   body { font-size: 16px; }
   .contenedor { padding: 0 20px; }
   nav.menu a.link { display: none; }
-  .firma { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .firma svg { width: min(300px, 82vw); }
-  .separador { width: 48px; height: 3px; transform-origin: left; }
-  .firma.juega .separador { animation-name: crece-x; }
+  .firma svg { height: 28px; }
   .acciones .boton { width: 100%; }
   .portada { padding-top: 32px; }
   .celular { width: 270px; }

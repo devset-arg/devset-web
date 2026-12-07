@@ -52,7 +52,9 @@ a { color: inherit; }
 .encabezado.con-borde { border-color: var(--linea); }
 .encabezado .contenedor { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; letter-spacing: -.01em; }
-.marca img { width: 34px; height: 34px; }
+.marca { flex: none; }
+.marca img { width: auto; height: 30px; }
+@media (max-width: 760px) and (min-width: 641px) { nav.menu a.link { padding: 10px 8px; } }
 .marca span b { font-weight: 800; }
 nav.menu { display: flex; align-items: center; gap: 6px; }
 nav.menu a.link { text-decoration: none; color: var(--gris); font-weight: 500; padding: 10px 12px; border-radius: 8px; transition: color .2s, background .2s; }

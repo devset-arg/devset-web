@@ -160,6 +160,8 @@ h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.01em; }
   background: var(--blanco); border-radius: 24px; padding: clamp(28px, 5vw, 64px);
   box-shadow: var(--sombra);
 }
+/* Que el celular nunca ensanche la columna: el texto queda adentro de la tarjeta. */
+.proyecto > * { min-width: 0; }
 .proyecto + .proyecto { margin-top: 24px; }
 .proyecto.invertido .texto { order: 2; }
 .proyecto .tipo { color: var(--gris); font-weight: 600; margin: 0 0 6px; }
@@ -202,21 +204,29 @@ h3 { margin: 0 0 8px; font-size: 1.2rem; letter-spacing: -.01em; }
 .turnos .aviso .ico { width: 14px; height: 14px; color: #1faf38; }
 
 /* Pedidos (con los colores del sistema de pedidos) */
-.pedidos { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.pedidos .cabeza { background: #d7261e; color: #fff; padding: 12px 16px 14px; }
-.pedidos .cabeza small { opacity: .85; display: block; font-size: 12px; }
-.pedidos .cabeza b { font-size: 18px; letter-spacing: -.02em; }
-.pedidos .chips { display: flex; gap: 6px; padding: 12px 14px 4px; overflow: hidden; }
-.pedidos .chips span { white-space: nowrap; border-radius: 999px; padding: 5px 11px; background: #f4f2ef; font-weight: 600; font-size: 12px; }
-.pedidos .chips .si { background: #1c1512; color: #fff; }
-.pedidos .items { padding: 8px 14px; display: grid; gap: 10px; }
-.pedidos .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 10px; align-items: center; }
-.pedidos .item img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
-.pedidos .item b { display: block; font-size: 13.5px; }
-.pedidos .item small { color: #625b55; font-size: 11.5px; }
-.pedidos .mas { width: 30px; height: 30px; border-radius: 50%; background: #d7261e; color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; }
-.pedidos .carrito { margin: auto 14px 16px; background: #d7261e; color: #fff; border-radius: 14px; padding: 12px 16px; display: flex; justify-content: space-between; font-weight: 700; }
-.pedidos .carrito span:last-child { background: #fff; color: #d7261e; border-radius: 999px; min-width: 24px; text-align: center; padding: 0 7px; }
+.pedidos { display: flex; flex-direction: column; flex: 1; min-height: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1c1512; }
+.pedidos .cabeza { background: #d7261e; color: #fff; padding: 10px 14px 12px; }
+.pedidos .cabeza b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
+.pedidos .cabeza small { display: block; font-size: 11.5px; font-weight: 500; margin-top: 3px; }
+.pedidos .cuerpo { flex: 1; min-height: 0; overflow: hidden; padding: 0 10px; }
+.pedidos .pregunta { margin: 12px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.015em; line-height: 1.1; }
+.pedidos .chips { display: flex; gap: 5px; padding: 8px 0 9px; margin: 0 -10px; padding-inline: 10px; overflow: hidden; border-bottom: 1px solid #e7e2dc; }
+.pedidos .chips span { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px 3px 3px; border: 1.5px solid #e7e2dc; border-radius: 999px; font-weight: 700; font-size: 12px; white-space: nowrap; }
+.pedidos .chips img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+.pedidos .chips .si { background: #d7261e; border-color: #d7261e; color: #fff; font-weight: 800; }
+.pedidos .titulo { margin: 10px 0 6px; font-size: 14px; font-weight: 800; }
+.pedidos .destacados { display: flex; gap: 7px; margin-right: -10px; overflow: hidden; }
+.pedidos .destacado { flex: none; width: 132px; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgb(28 21 18 / .06), 0 4px 14px rgb(28 21 18 / .07); margin-bottom: 4px; }
+.pedidos .destacado img { width: 100%; height: 76px; object-fit: cover; }
+.pedidos .destacado b { display: block; padding: 6px 8px 0; font-size: 11.5px; line-height: 1.2; }
+.pedidos .destacado span { display: block; padding: 1px 8px 7px; font-weight: 800; font-size: 12px; }
+.pedidos .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.pedidos .tile { border: 1px solid #e7e2dc; border-radius: 12px; padding: 3px 3px 6px; text-align: center; }
+.pedidos .tile img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+.pedidos .tile b { display: block; margin-top: 4px; font-size: 10.5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pedidos .tile span { display: block; font-weight: 800; font-size: 11px; }
+.pedidos .carrito { margin: 8px 10px 12px; background: #d7261e; color: #fff; border-radius: 14px; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; box-shadow: 0 -6px 24px rgb(28 21 18 / .12); }
+.pedidos .carrito i { font-style: normal; display: inline-grid; place-items: center; min-width: 20px; height: 20px; margin-left: 4px; padding: 0 6px; border-radius: 999px; background: #ffb020; color: #1c1512; font-size: 11.5px; font-weight: 800; }
 
 /* ---------- Cómo trabajamos ---------- */
 .pasos .tarjeta { background: transparent; box-shadow: none; padding: 0 0 0 22px; border-left: 2px solid var(--linea); border-radius: 0; }
@@ -265,7 +275,7 @@ footer .pie-links a:hover { text-decoration: underline; }
 @media (max-width: 960px) { .firma .separador, .firma .eslogan { display: none; } }
 @media (max-width: 900px) {
   .grilla { grid-template-columns: 1fr; }
-  .proyecto, .contacto { grid-template-columns: 1fr; }
+  .proyecto, .contacto { grid-template-columns: minmax(0, 1fr); }
   .proyecto.invertido .texto { order: 0; }
   .pasos { gap: 28px; }
 }

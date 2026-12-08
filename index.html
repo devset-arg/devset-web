@@ -10,8 +10,8 @@
   <meta property="og:description" content="Turnos online, pedidos por QR y páginas web para comercios de Tucumán.">
   <meta property="og:image" content="https://devset.com.ar/icono.png">
   <meta property="og:url" content="https://devset.com.ar/">
-  <link rel="icon" href="icono.svg" type="image/svg+xml">
-  <link rel="icon" href="icono.png" type="image/png">
+  <link rel="icon" href="icono.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="icono.png?v=2" type="image/png">
   <link rel="stylesheet" href="estilos.css">
   <!-- Si Meta te pide verificar el dominio con una etiqueta <meta name="facebook-domain-verification" ...>, pegala acá. -->
 </head>
@@ -116,14 +116,26 @@
               <div class="pantalla">
                 <div class="barra-estado"></div>
                 <div class="pedidos">
-                  <div class="cabeza"><small>Mesa 4</small><b>Hacé tu pedido</b></div>
-                  <div class="chips"><span class="si">Hamburguesas</span><span>Empanadas</span><span>Papas</span><span>Bebidas</span></div>
-                  <div class="items">
-                    <div class="item"><img src="fotos/hamburguesa.jpg" alt="" loading="lazy"><div><b>Hamburguesa clásica</b><small>Carne, queso, lechuga y tomate</small></div><span class="mas">+</span></div>
-                    <div class="item"><img src="fotos/empanadas.jpg" alt="" loading="lazy"><div><b>Empanadas</b><small>Por unidad, media o docena</small></div><span class="mas">+</span></div>
-                    <div class="item"><img src="fotos/papas.jpg" alt="" loading="lazy"><div><b>Papas fritas</b><small>Con aderezos sin cargo</small></div><span class="mas">+</span></div>
+                  <div class="cabeza"><b>Hacé tu pedido</b><small>Pedí desde la mesa, pagá en caja</small></div>
+                  <div class="cuerpo">
+                    <p class="pregunta">¿Qué vas a pedir?</p>
+                    <div class="chips"><span><img src="fotos/promos.jpg" alt="" loading="lazy">Promos</span><span class="si"><img src="fotos/hamburguesa-clasica.jpg" alt="" loading="lazy">Hamburguesas</span><span><img src="fotos/sandwich-lomo.webp" alt="" loading="lazy">Sándwiches</span></div>
+                    <p class="titulo">Recomendados</p>
+                    <div class="destacados">
+                      <div class="destacado"><img src="fotos/hamburguesa-clasica.jpg" alt="" loading="lazy"><b>Hamburguesa clásica</b><span>$ 8.000</span></div>
+                      <div class="destacado"><img src="fotos/papas-clasicas.webp" alt="" loading="lazy"><b>Papas clásicas</b><span>$ 9.000</span></div>
+                    </div>
+                    <p class="titulo">Hamburguesas</p>
+                    <div class="tiles">
+                      <div class="tile"><img src="fotos/cheese-burger.webp" alt="" loading="lazy"><b>Cheese burger</b><span>$ 8.500</span></div>
+                      <div class="tile"><img src="fotos/queso-panceta.webp" alt="" loading="lazy"><b>Queso y panceta</b><span>$ 9.000</span></div>
+                      <div class="tile"><img src="fotos/crispy.webp" alt="" loading="lazy"><b>Crispy</b><span>$ 10.000</span></div>
+                      <div class="tile"><img src="fotos/ahumada.webp" alt="" loading="lazy"><b>Ahumada</b><span>$ 12.500</span></div>
+                      <div class="tile"><img src="fotos/americana-triple.webp" alt="" loading="lazy"><b>Americana triple</b><span>$ 14.000</span></div>
+                      <div class="tile"><img src="fotos/ohana-cuadruple.webp" alt="" loading="lazy"><b>Ohana cuádruple</b><span>$ 16.000</span></div>
+                    </div>
                   </div>
-                  <div class="carrito"><span>Ver mi pedido</span><span>2</span></div>
+                  <div class="carrito"><span>Ver pedido <i>2</i></span><span>$ 17.000</span></div>
                 </div>
               </div>
             </div>
